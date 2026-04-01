@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung Galaxy Watch — Mix de Produtos & Extensão de Linha</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#1428A0;--blue-lt:#2D45D4;--cyan:#00B4D8;--cyan-g:#00D4FF;--dark:#050A1A;--dark2:#0A1128;--dark3:#0F1A3A;--gray:#8A9BB5;--white:#FFFFFF;--silver:#E8ECF5; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--dark);color:var(--white);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,#050A1Aee,transparent);backdrop-filter:blur(12px);border-bottom:1px solid #1428A015;}
+  .nav-logo{font-size:1rem;font-weight:800;}
+  .nav-logo span{color:var(--cyan);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--gray);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--white);}
+  @media(max-width:640px){.nav-links{display:none;}}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 0%,#1428A050,transparent 65%),radial-gradient(ellipse 40% 40% at 82% 35%,#00B4D818,transparent 60%),var(--dark);}
+  .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,#1428A012 1px,transparent 1px),radial-gradient(circle at 75% 50%,#00B4D80A 1px,transparent 1px);background-size:56px 56px;animation:gp 8s ease-in-out infinite;}
+  @keyframes gp{0%,100%{opacity:.35}50%{opacity:.75}}
+  .hero-badge{background:linear-gradient(135deg,#1428A0,#00B4D8);padding:.4rem 1.4rem;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;animation:fd .8s ease both;}
+  .hero-authors{font-size:.88rem;color:var(--gray);margin-bottom:1rem;animation:fd .9s ease .1s both;}
+  .hero-authors span{color:var(--cyan);font-weight:700;}
+  h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:900;text-align:center;line-height:1.04;letter-spacing:-.025em;animation:fd 1s ease .2s both;}
+  .gr{background:linear-gradient(135deg,#2D45D4,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{margin-top:1.2rem;font-size:1.08rem;font-weight:300;color:var(--gray);text-align:center;max-width:520px;line-height:1.65;animation:fd 1s ease .35s both;}
+  .watch-wrap{margin-top:3rem;position:relative;width:240px;height:260px;animation:fl 6s ease-in-out infinite,fd 1s ease .5s both;}
+  .orbit{position:absolute;border-radius:50%;border:1px solid;animation:sp linear infinite;pointer-events:none;}
+  .o1{width:290px;height:290px;border-color:#1428A022;animation-duration:22s;top:-25px;left:-25px;}
+  .o2{width:350px;height:350px;border-color:#00B4D812;animation-duration:38s;animation-direction:reverse;top:-55px;left:-55px;}
+  @keyframes sp{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes fd{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+  .watch-body{width:170px;height:200px;background:linear-gradient(160deg,#0F2070,#060D2A);border-radius:42px;border:1.5px solid #2D45D440;box-shadow:0 0 60px #1428A050,0 0 120px #00B4D818;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;position:absolute;left:35px;top:30px;}
+  .watch-btn{position:absolute;right:-10px;top:55px;width:8px;height:36px;background:#1428A0;border-radius:4px;}
+  .watch-time{font-size:2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .watch-lbl{font-size:.55rem;color:var(--gray);letter-spacing:.12em;text-transform:uppercase;}
+  .watch-icons{font-size:.75rem;color:#4A6A9A;letter-spacing:.2em;}
+  .glp{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan-g);box-shadow:0 0 14px var(--cyan-g);}
+  .glp:nth-child(1){top:5px;left:50%;transform:translateX(-50%);animation:dp 2s ease-in-out infinite;}
+  .glp:nth-child(2){bottom:5px;left:50%;transform:translateX(-50%);animation:dp 2s ease-in-out .5s infinite;}
+  @keyframes dp{0%,100%{opacity:.3;transform:scale(.7) translateX(-50%)}50%{opacity:1;transform:scale(1.2) translateX(-50%)}}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--gray);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;animation:fd 1s ease 1.2s both;}
+  .scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,transparent,var(--cyan));animation:sl 2s ease-in-out infinite;}
+  @keyframes sl{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(0);transform-origin:bottom}}
+  .section{padding:6rem 2rem;max-width:1160px;margin:0 auto;}
+  .full{background:var(--dark2);padding:6rem 0;}
+  .full .inner{max-width:1160px;margin:0 auto;padding:0 2rem;}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,#1428A030,transparent);}
+  .stag{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+  .stag::before{content:'';width:18px;height:2px;background:var(--cyan);display:block;}
+  h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:.9rem;}
+  .gr2{background:linear-gradient(135deg,#2D45D4,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .lead{font-size:1rem;color:var(--gray);line-height:1.72;max-width:680px;margin-bottom:3rem;}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+  .pcard{background:linear-gradient(145deg,#0F1A3A,#0A1128);border:1px solid #1428A018;border-radius:18px;padding:1.8rem 1.4rem;transition:all .35s ease;position:relative;overflow:hidden;cursor:default;}
+  .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue-lt),transparent);transform:scaleX(0);transition:transform .35s;}
+  .pcard:hover{border-color:#1428A045;transform:translateY(-5px);box-shadow:0 18px 45px #00000055,0 0 28px #1428A018;}
+  .pcard:hover::before{transform:scaleX(1);}
+  .pcard.focus{background:linear-gradient(145deg,#1428A0,#0D1E70);border-color:#2D45D050;}
+  .picon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1428A0,#0A0F30);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem;border:1px solid #1428A035;}
+  .pname{font-size:.95rem;font-weight:700;margin-bottom:.35rem;}
+  .pline{font-size:.68rem;color:var(--cyan);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.65rem;}
+  .pdesc{font-size:.82rem;color:var(--gray);line-height:1.6;}
+  .pcard.focus .pdesc{color:#C8F4FF;}
+  .why-box{background:linear-gradient(145deg,#0F1A3A,#080F28);border:1px solid #1428A025;border-radius:22px;padding:2.2rem 2.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+  .why-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--blue-lt),var(--cyan));border-radius:4px 0 0 4px;}
+  .why-box h3{font-size:1.15rem;font-weight:700;margin-bottom:.8rem;}
+  .why-box p{font-size:.95rem;color:var(--gray);line-height:1.75;}
+  .why-box strong{color:var(--white);}
+  .atual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;}
+  .atual-card{background:var(--dark3);border:1px solid #1428A025;border-radius:14px;padding:1.2rem;border-top:2px solid var(--blue);}
+  .atual-card .an{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+  .atual-card .at{font-size:.78rem;color:var(--gray);}
+  .gap-note{margin-top:1.5rem;padding:1rem 1.5rem;border:1px dashed #1428A040;border-radius:12px;font-size:.9rem;color:var(--gray);font-style:italic;}
+  .gap-note span{color:var(--cyan);}
+  .plan-list{display:flex;flex-direction:column;gap:1rem;}
+  .plan-item{display:grid;grid-template-columns:56px 1fr;gap:1.2rem;align-items:start;background:linear-gradient(145deg,#0F1A3A,#080F28);border:1px solid #1428A018;border-radius:16px;padding:1.6rem;transition:all .3s;}
+  .plan-item:hover{border-color:#1428A045;transform:translateX(5px);}
+  .plan-num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-lt));display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:var(--white);flex-shrink:0;margin-top:.1rem;}
+  .plan-num.c{background:linear-gradient(135deg,#006080,var(--cyan));}
+  .plan-t{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+  .plan-d{font-size:.87rem;color:var(--gray);line-height:1.65;}
+  .np-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;}
+  .np-card{background:linear-gradient(145deg,#0F1A3A,#080F28);border:1px solid #1428A018;border-radius:18px;padding:1.8rem 1.5rem;transition:all .4s;}
+  .np-card:hover{transform:translateY(-5px);border-color:#1428A040;box-shadow:0 18px 45px #00000055;}
+  .np-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .9rem;border-radius:100px;margin-bottom:1.1rem;}
+  .ext-b{background:#1E3A8A;color:#7BA7FF;border:1px solid #2D45D460;}
+  .prof-b{background:#004D5E;color:var(--cyan-g);border:1px solid #00B4D860;}
+  .np-icon{font-size:1.8rem;margin-bottom:.7rem;}
+  .np-name{font-size:1rem;font-weight:700;margin-bottom:.45rem;}
+  .np-why{font-size:.85rem;color:var(--gray);line-height:1.65;}
+  .np-why strong{color:var(--silver);}
+  footer{background:var(--dark2);border-top:1px solid #1428A018;padding:3rem 2rem;text-align:center;}
+  .flogo{font-size:1.3rem;font-weight:800;margin-bottom:.7rem;}
+  .flogo span{color:var(--cyan);}
+  .ftext{font-size:.82rem;color:var(--gray);line-height:1.7;}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.on{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">SAMSUNG <span>GALAXY</span></div>
+  <ul class="nav-links">
+    <li><a href="#mix">Mix de Produtos</a></li>
+    <li><a href="#abrangencia">Abrangência</a></li>
+    <li><a href="#plano">Plano</a></li>
+    <li><a href="#novos">Novos Produtos</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Análise de Mix de Produtos · Marketing</div>
+  <div class="hero-authors">Por <span>Cauã Gomes Tabalipa Rosa</span> &amp; <span>Matheus Enik</span></div>
+  <h1>Samsung<br><span class="gr">Galaxy Watch</span></h1>
+  <p class="hero-sub">Análise do portfólio da Samsung e plano estratégico de extensão da linha Galaxy Watch</p>
+  <div class="watch-wrap">
+    <div class="orbit o1"></div><div class="orbit o2"></div>
+    <div class="watch-body">
+      <div class="watch-btn"></div>
+      <div class="glp"></div><div class="glp"></div>
+      <div class="watch-time">10:09</div>
+      <div class="watch-lbl">Galaxy Watch</div>
+      
+    </div>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section" id="mix">
+  <div class="stag reveal">Mix de Produtos</div>
+  <h2 class="reveal">O portfólio da <span class="gr2">Samsung</span></h2>
+  <p class="lead reveal">A Samsung organiza seu portfólio em 8 grandes linhas que formam um ecossistema conectado via SmartThings e Galaxy AI.</p>
+  <div class="pgrid">
+    <div class="pcard reveal"><div class="pline">Linha Galaxy S</div><div class="pname">Smartphones Premium</div><div class="pdesc">Galaxy S25, S25+ e S25 Ultra com Galaxy AI integrado e câmeras de ponta.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Galaxy Z</div><div class="pname">Dobráveis</div><div class="pdesc">Galaxy Z Fold 6 e Z Flip 6 — smartphones dobráveis com Snapdragon e Galaxy AI.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Galaxy Tab</div><div class="pname">Tablets</div><div class="pdesc">Galaxy Tab S10, S10+ e S10 Ultra para produtividade e criatividade mobile.</div></div>
+    <div class="pcard focus reveal"><div class="pline">Linha Galaxy Watch</div><div class="pname">Wearables ← FOCO</div><div class="pdesc">Fit 3, Watch FE, Watch 7, Watch Ultra e Galaxy Ring — ecossistema completo de saúde.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Galaxy Buds</div><div class="pname">Áudio sem fio</div><div class="pdesc">Galaxy Buds 3 e 3 Pro com cancelamento ativo de ruído e IA de áudio.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Neo QLED</div><div class="pname">Televisões</div><div class="pdesc">QLED, Neo QLED e Frame TV com IA de imagem e integração SmartThings.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Bespoke</div><div class="pname">Eletrodomésticos</div><div class="pdesc">Geladeiras, máquinas de lavar e aspiradores conectados ao ecossistema Galaxy.</div></div>
+    <div class="pcard reveal"><div class="pline">Linha Galaxy Book</div><div class="pname">Notebooks</div><div class="pdesc">Galaxy Book 4, Book 4 Pro e Book 4 Ultra integrados ao ecossistema Galaxy.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="full" id="abrangencia">
+  <div class="inner">
+    <div class="stag reveal">Por que Abrangência?</div>
+    <h2 class="reveal">A estratégia da linha <span class="gr2">Galaxy Watch</span></h2>
+    <p class="lead reveal">Trabalhamos com abrangência — não estamos criando uma nova categoria, mas ampliando as opções dentro de uma linha já consolidada.</p>
+    <div class="why-box reveal">
+      <h3>Por que abrangência se aplica aqui?</h3>
+      <p>O Galaxy Watch já é uma <strong>linha estabelecida</strong> — não estamos criando uma nova categoria da Samsung. Nosso trabalho é ampliar as variações <strong>dentro dessa mesma linha</strong> para atingir públicos que ainda não são atendidos. Isso é exatamente o que define a <strong>abrangência</strong>: mais opções, mesmo território de marca.</p>
+    </div>
+    <div class="stag reveal" style="margin-bottom:1rem;">Linha Atual · Galaxy Watch hoje</div>
+    <div class="atual-grid reveal">
+      <div class="atual-card"><div class="an">Galaxy Fit 3</div><div class="at">Entrada</div></div>
+      <div class="atual-card"><div class="an">Watch FE</div><div class="at">Custo-benefício</div></div>
+      <div class="atual-card"><div class="an">Watch 7</div><div class="at">Mid-premium</div></div>
+      <div class="atual-card"><div class="an">Watch Ultra</div><div class="at">Topo de linha</div></div>
+      <div class="atual-card"><div class="an">Galaxy Ring</div><div class="at">Anel inteligente</div></div>
+    </div>
+    <div class="gap-note reveal"><span>Oportunidade:</span> crianças, idosos e atletas profissionais ainda não são atendidos pela linha — são lacunas a preencher com abrangência.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section" id="plano">
+  <div class="stag reveal">Plano Estratégico</div>
+  <h2 class="reveal">Como expandir a linha <span class="gr2">Galaxy Watch</span></h2>
+  <p class="lead reveal">5 passos para ampliar a abrangência da linha e transformar o Galaxy Watch no ecossistema de saúde mais completo do mercado.</p>
+  <div class="plan-list">
+    <div class="plan-item reveal"><div class="plan-num">01</div><div><div class="plan-t">Novos segmentos de público</div><div class="plan-d">Criar produtos para públicos ainda não atendidos: crianças (6–12 anos), idosos (60+) e atletas profissionais. Cada um tem necessidades específicas que a linha atual não resolve.</div></div></div>
+    <div class="plan-item reveal"><div class="plan-num c">02</div><div><div class="plan-t">Mais variações na linha existente</div><div class="plan-d">Novos tamanhos, edições premium com materiais diferenciados e versões intermediárias — mais opções para quem já compra, sem criar uma nova categoria.</div></div></div>
+    <div class="plan-item reveal"><div class="plan-num">03</div><div><div class="plan-t">Ecossistema Galaxy AI Health</div><div class="plan-d">Integração dos dados do Watch + Ring + Buds + smartphone em uma plataforma de saúde com inteligência artificial — relatórios personalizados e monitoramento preventivo.</div></div></div>
+    <div class="plan-item reveal"><div class="plan-num c">04</div><div><div class="plan-t">Novos canais de distribuição</div><div class="plan-d">Parcerias com planos de saúde, academias e hospitais — distribuição além do varejo de eletrônicos, chegando onde o público-alvo já está.</div></div></div>
+    <div class="plan-item reveal"><div class="plan-num">05</div><div><div class="plan-t">Posicionamento de marca</div><div class="plan-d">"O ecossistema de saúde mais completo do mundo" — diferencial direto frente ao Apple Watch, com foco em saúde preventiva e longevidade.</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="full" id="novos">
+  <div class="inner">
+    <div class="stag reveal">Novos Produtos</div>
+    <h2 class="reveal">Propostas para a linha <span class="gr2">Galaxy Watch</span></h2>
+    <p class="lead reveal">6 produtos propostos — 3 por extensão de linha (novos públicos) e 3 por profundidade (mais opções para quem já compra).</p>
+    <div class="np-grid">
+      <div class="np-card reveal"><div class="np-badge ext-b">Extensão de Linha</div><div class="np-name">Galaxy Watch Kids</div><div class="np-why"><strong>Público novo</strong> — crianças 6–12 anos. GPS parental em tempo real, controle pelo app dos pais, jogos educativos e design resistente.</div></div>
+      <div class="np-card reveal"><div class="np-badge ext-b">Extensão de Linha</div><div class="np-name">Galaxy Watch Vital</div><div class="np-why"><strong>Público novo</strong> — idosos 60+. Botão SOS, detecção de quedas avançada, monitoramento de pressão e integração com planos de saúde.</div></div>
+      <div class="np-card reveal"><div class="np-badge ext-b">Extensão de Linha</div><div class="np-name">Watch Pro Athlete</div><div class="np-why"><strong>Público novo</strong> — atletas profissionais. Análise biomecânica avançada, sensores de lactato e integração com equipamentos de treino.</div></div>
+      <div class="np-card reveal"><div class="np-badge prof-b">Profundidade</div><div class="np-name">Galaxy Watch 7 · 46mm</div><div class="np-why"><strong>Mesmo público</strong>, nova opção de tamanho. Tela maior de 1,7" e bateria 30% maior — mais escolha para quem já compra o Watch 7.</div></div>
+      <div class="np-card reveal"><div class="np-badge prof-b">Profundidade</div><div class="np-name">Watch Ultra Cerâmica</div><div class="np-why"><strong>Mesmo público premium</strong>, novo material. Caixa em cerâmica de safira com collab de grife — nova variação estética no topo da linha.</div></div>
+      <div class="np-card reveal"><div class="np-badge prof-b">Profundidade</div><div class="np-name">Galaxy Fit 3 Pro</div><div class="np-why"><strong>Mesmo público de entrada</strong>, mais recursos. GPS embutido e ECG — fecha a lacuna entre o Fit 3 e o Watch FE sem sair do custo-benefício.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="flogo">SAMSUNG <span>GALAXY WATCH</span></div>
+  <div class="ftext">Trabalho acadêmico — Análise de Mix de Produtos e Extensão de Linha<br><strong style="color:var(--white)">Cauã Gomes Tabalipa Rosa &amp; Matheus Enik</strong></div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if(e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i*55); });
+  }, { threshold:.1, rootMargin:'0px 0px -35px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
